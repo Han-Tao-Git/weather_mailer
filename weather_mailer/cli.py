@@ -1,6 +1,13 @@
 """命令行入口 - 使用 click 构建 CLI"""
 
 import sys
+from pathlib import Path
+
+# 确保包路径在搜索范围内（适用于未通过 pip install 安装的情况）
+_package_root = str(Path(__file__).resolve().parent.parent)
+if _package_root not in sys.path:
+    sys.path.insert(0, _package_root)
+
 import click
 
 

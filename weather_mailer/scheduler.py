@@ -1,6 +1,6 @@
 """Cron 定时任务管理模块 - 安装/卸载系统 cron 任务"""
 
-import os
+import sys
 import subprocess
 from pathlib import Path
 
@@ -11,7 +11,7 @@ CRON_COMMENT = "# Weather Mailer - 天气邮件通知"
 
 def _get_python_path() -> str:
     """获取当前 Python 解释器路径"""
-    return os.popen("which python3").read().strip()
+    return sys.executable
 
 
 def _get_cli_path() -> str:
