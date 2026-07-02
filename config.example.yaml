@@ -1,0 +1,26 @@
+# Weather Mailer 配置模板
+# 复制此文件到 ~/.config/weather_mailer/config.yaml 并填入实际值
+# 也可以通过 `weather_mailer setup` 交互式向导自动生成
+
+weather:
+  api_key: "your_qweather_api_key_here"    # 和风天气 API Key (https://dev.qweather.com)
+  city_names:                              # 需要监控的城市
+    - "北京"
+    - "上海"
+
+email:
+  smtp_host: "smtp.qq.com"                 # SMTP 服务器地址
+  smtp_port: 587                           # 端口: 587 (STARTTLS) 或 465 (SSL)
+  sender_email: "your_email@qq.com"         # 发件人邮箱
+  sender_password: "your_smtp_password"     # SMTP 授权码（非邮箱密码）
+  recipients:                               # 收件人邮箱列表
+    - "friend1@example.com"
+    - "friend2@example.com"
+
+ai:
+  api_key: "your_ai_api_key_here"           # AI API Key (如 OpenAI/DeepSeek)
+  api_base: "https://api.openai.com/v1"     # API Base URL
+  model: "gpt-3.5-turbo"                    # 模型名称
+
+schedule:
+  cron_time: "0 7 * * *"                    # 每天早上7点发送

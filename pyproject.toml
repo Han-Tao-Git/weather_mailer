@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weather-mailer"
+version = "1.0.0"
+description = "天气邮件通知助手 - 每日定时向邮箱发送指定地区天气、穿衣建议和出行建议"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Weather Mailer"},
+]
+dependencies = [
+    "click>=8.0.0",
+    "pyyaml>=6.0",
+    "questionary>=2.0.0",
+    "requests>=2.28.0",
+]
+
+[project.scripts]
+weather_mailer = "weather_mailer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["weather_mailer*"]
